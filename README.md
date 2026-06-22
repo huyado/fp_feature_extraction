@@ -102,7 +102,7 @@ Script:
 python tools/02_02_chia_train_test.py
 ```
 
-Script này dùng cho dataset HUY_HAR dạng isolated. Dữ liệu được chia train/test theo video, có stratify theo nhãn và tạo thêm file summary thống kê số frame, số video theo từng lớp.
+Script này dùng cho dataset HUY_HAR dạng isolated. Dữ liệu được chia train/test theo video, có phân tầng theo nhãn và tạo thêm file summary thống kê số frame, số video theo từng lớp.
 
 ## Xử lý khi không phát hiện pose
 
