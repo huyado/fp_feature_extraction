@@ -60,11 +60,6 @@ overlap_train_test = set(train_videos) & set(test_videos)
 overlap_train_cont = set(train_videos) & set(df_continuous[VIDEO_COL].unique())
 overlap_test_cont = set(test_videos) & set(df_continuous[VIDEO_COL].unique())
 
-print("\nCHECK VIDEO LEAKAGE")
-print("Overlap train/test:", len(overlap_train_test))
-print("Overlap train/continuous:", len(overlap_train_cont))
-print("Overlap test/continuous:", len(overlap_test_cont))
-
 print("\nTRAIN")
 print("Videos:", len(train_videos))
 print("Rows:", len(train_df))
@@ -73,24 +68,9 @@ print("\nTEST")
 print("Videos:", len(test_videos))
 print("Rows:", len(test_df))
 
-print("\nCONTINUOUS RESERVED")
+print("\nCONTINUOUS")
 print("Videos:", df_continuous[VIDEO_COL].nunique())
 print("Rows:", len(df_continuous))
-
-print("\nTRAIN VIDEO PER CLASS")
-print(train_video_df[LABEL_COL].value_counts().sort_index())
-
-print("\nTEST VIDEO PER CLASS")
-print(test_video_df[LABEL_COL].value_counts().sort_index())
-
-print("\nTRAIN ROWS PER CLASS")
-print(train_df[LABEL_COL].value_counts().sort_index())
-
-print("\nTEST ROWS PER CLASS")
-print(test_df[LABEL_COL].value_counts().sort_index())
-
-print("\nCONTINUOUS ROWS PER CLASS")
-print(df_continuous[LABEL_COL].value_counts().sort_index())
 
 train_df.to_csv(train_csv, index=False)
 test_df.to_csv(test_csv, index=False)

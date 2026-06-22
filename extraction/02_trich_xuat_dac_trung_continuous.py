@@ -80,7 +80,6 @@ for video_file in os.listdir(VIDEO_FOLDER):
 
     print(f"\nProcessing video: {video_file}")
     print(f"Using label CSV: {label_csv_path}")
-
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
         print("Cannot open video:", video_path)
@@ -127,9 +126,8 @@ for video_file in os.listdir(VIDEO_FOLDER):
         if results.pose_landmarks:
             landmarks = results.pose_landmarks.landmark
             for lm in landmarks:
-                row.extend([lm.x,lm.y,lm.z])
+                row.extend([lm.x, lm.y, lm.z])
             last_landmarks = row.copy()
-
         else:
             if last_landmarks is not None:
                 row = last_landmarks.copy()
@@ -141,7 +139,6 @@ for video_file in os.listdir(VIDEO_FOLDER):
         row.append(class_name)
         row.append(frame_idx)
         all_data.append(row)
-
         saved_frames += 1
         frame_idx += 1
 
@@ -174,24 +171,3 @@ df_out.to_csv(OUTPUT_CSV, index=False)
 print("\nDONE")
 print("Shape:", df_out.shape)
 print("Saved:", OUTPUT_CSV)
-
-print("\nVideos processed:")
-print(df_out["video"].unique())
-
-print("\nClass distribution:")
-print(df_out["class"].value_counts())
-
-print("\nLabel distribution:")
-print(df_out["label"].value_counts().sort_index())
-
-print("\nCheck label = -1:")
-print((df_out["label"] == -1).sum())
-
-print("\nCheck class = unknown:")
-print((df_out["class"] == "unknown").sum())
-
-print("\nTotal skipped frames without label:")
-print(total_skipped_no_label)
-
-print("\nTotal skipped frames with invalid label:")
-print(total_skipped_invalid_label)

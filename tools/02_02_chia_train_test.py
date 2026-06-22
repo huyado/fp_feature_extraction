@@ -70,12 +70,6 @@ video_df = (
 
 video_df["class_name"] = video_df["label"].map(LABEL_MAP)
 
-print("\n===== VIDEO LEVEL DATA =====")
-print(video_df.head())
-
-print("\nVideo distribution by class:")
-print(video_df["label"].value_counts().sort_index())
-
 video_count_by_label = video_df["label"].value_counts()
 rare_labels = video_count_by_label[
     video_count_by_label < 2
@@ -98,7 +92,6 @@ train_videos, test_videos = train_test_split(
 train_video_names = set(train_videos["video"])
 test_video_names = set(test_videos["video"])
 
-# Kiểm tra không trùng video
 overlap_videos = train_video_names.intersection(test_video_names)
 
 if len(overlap_videos) > 0:
@@ -109,22 +102,11 @@ if len(overlap_videos) > 0:
 train_df = df[df["video"].isin(train_video_names)].copy()
 test_df = df[df["video"].isin(test_video_names)].copy()
 
-# Reset index cho sạch file
 train_df = train_df.reset_index(drop=True)
 test_df = test_df.reset_index(drop=True)
 
 train_df.to_csv(TRAIN_CSV, index=False)
 test_df.to_csv(TEST_CSV, index=False)
-
-print("\n===== SAVED DATASET =====")
-print("Train CSV:", TRAIN_CSV)
-print("Test CSV :", TEST_CSV)
-
-print("\nTrain shape:", train_df.shape)
-print("Test shape :", test_df.shape)
-
-print("\nTrain videos:", train_df["video"].nunique())
-print("Test videos :", test_df["video"].nunique())
 
 def make_summary(split_name, data_df):
     summary = (
@@ -154,11 +136,6 @@ test_summary = make_summary("test",test_df)
 summary_df = pd.concat([train_summary,test_summary],ignore_index=True)
 summary_df.to_csv(SUMMARY_CSV,index=False)
 
-print("\n===== SPLIT SUMMARY =====")
-print(summary_df)
-print("\nSummary CSV:", SUMMARY_CSV)
-
-print("\n===== FINAL CHECK =====")
 print("Train label distribution:")
 print(train_df["label"].value_counts().sort_index())
 print("\nTest label distribution:")
